@@ -1,0 +1,30 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand__mark">my/angular</span>
+      <span class="brand__name">Experience Platform</span>
+    </div>
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/about" routerLinkActive="is-active">About</a>
+      <a routerLink="/dashboard" routerLinkActive="is-active">Dashboard</a>
+      <a routerLink="/user-list" routerLinkActive="is-active">User List</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="header-actions__avatar" aria-label="Open profile">
+        <span>SS</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      <router-outlet />
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; {{ currentYear }} My Angular App. Crafted with performance and clarity.</p>
+  </footer>
+</div>
+

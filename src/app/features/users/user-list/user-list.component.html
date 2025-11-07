@@ -1,0 +1,89 @@
+<section class="list-header">
+  <div>
+    <h1>User Directory</h1>
+    <p>Manage team members, track activity, and monitor account health in one place.</p>
+  </div>
+  <button type="button" class="btn btn--primary">Invite user</button>
+</section>
+
+<section class="filters">
+  <div class="search">
+    <label class="search__wrapper">
+      <input type="search" [value]="filterTerm()" (input)="updateFilter($any($event.target).value)" placeholder="Search by name, role, or location" />
+    </label>
+  </div>
+  <div class="status-filter">
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="activeStatus() === 'All'"
+      (click)="setStatusFilter('All')"
+    >
+      All
+    </button>
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="activeStatus() === 'Active'"
+      (click)="setStatusFilter('Active')"
+    >
+      Active
+    </button>
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="activeStatus() === 'Invited'"
+      (click)="setStatusFilter('Invited')"
+    >
+      Invited
+    </button>
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="activeStatus() === 'Suspended'"
+      (click)="setStatusFilter('Suspended')"
+    >
+      Suspended
+    </button>
+  </div>
+</section>
+
+<section class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Location</th>
+        <th>Last Active</th>
+        <th>Spend</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (filteredUsers().length === 0) {
+        <tr>
+          <td colspan="6" class="empty-state">
+            No users match your filters yet.
+          </td>
+        </tr>
+      } @else {
+        @for (user of filteredUsers(); track user.name) {
+          <tr>
+            <td>
+              <strong>{{ user.name }}</strong>
+            </td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.location }}</td>
+            <td>{{ user.lastActive | date: 'mediumDate' }}</td>
+            <td>{{ user.spend | currency: 'USD':'symbol':'1.0-0' }}</td>
+            <td>
+              <span class="status-pill" [attr.data-state]="user.status">{{ displayStatus(user.status) }}</span>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</section>
+

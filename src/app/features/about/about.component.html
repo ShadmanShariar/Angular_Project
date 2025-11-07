@@ -1,0 +1,36 @@
+<section class="about-intro">
+  <h1>Elevating product experiences</h1>
+  <p class="subtitle">
+    Our mission is simple: blend robust engineering with thoughtful design so teams of all sizes can deliver world-class
+    digital products. We put people first, champion accessibility, and automate the mundane.
+  </p>
+</section>
+
+<section class="values">
+  <h2>What guides us</h2>
+  <div class="values__grid">
+    @for (value of values; track value.title) {
+      <article class="value">
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="timeline">
+  <h2>Our journey</h2>
+  <div class="timeline__items">
+    @for (item of milestones; track item.year) {
+      <article class="timeline__item">
+        <div class="timeline__dot"></div>
+        <div class="timeline__content">
+          <span class="timeline__year">{{ item.year }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+

@@ -1,0 +1,41 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Welcome to My Angular App</p>
+    <h1>Build delightful experiences with confidence</h1>
+    <p class="lead">
+      A polished starter experience to help you deliver enterprise-grade interfaces quickly. Explore curated
+      dashboards, modular pages, and a clean information architecture.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/dashboard">View Dashboard</a>
+      <a class="btn btn--ghost" routerLink="/user-list">Browse Users</a>
+    </div>
+  </div>
+  <div class="hero__glow" aria-hidden="true"></div>
+</section>
+
+<section class="highlight-grid">
+  @for (item of highlights; track item.title) {
+    <article class="card">
+      <div class="card__icon" [attr.data-icon]="item.icon"></div>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.description }}</p>
+    </article>
+  }
+</section>
+
+<section class="quick-links">
+  <div class="quick-links__header">
+    <h2>Quick Links</h2>
+    <p>Jump straight into the sections that matter the most for your team.</p>
+  </div>
+  <div class="quick-links__grid">
+    @for (link of quickLinks; track link.title) {
+      <article class="list-card">
+        <h3>{{ link.title }}</h3>
+        <p>{{ link.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+

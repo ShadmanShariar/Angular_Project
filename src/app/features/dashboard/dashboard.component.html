@@ -1,0 +1,59 @@
+<section class="dashboard-header">
+  <div>
+    <p class="eyebrow">Executive summary</p>
+    <h1>Performance at a glance</h1>
+    <p>Track weekly outcomes, trends, and recent events in one accessible place.</p>
+  </div>
+  <a class="btn btn--secondary" routerLink="/user-list">View user details</a>
+</section>
+
+<section class="metrics">
+  @for (metric of metrics(); track metric.label) {
+    <article class="metric">
+      <div class="metric__label">{{ metric.label }}</div>
+      <div class="metric__value">{{ metric.value }}</div>
+      <div class="metric__delta" [class.is-positive]="metric.trend === 'up'" [class.is-negative]="metric.trend === 'down'">
+        <span>{{ metric.delta }}%</span>
+        <span>{{ metric.trend === 'up' ? 'vs last week' : 'vs last week' }}</span>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel activity">
+    <div class="panel__header">
+      <h2>Activity Feed</h2>
+      <button type="button" class="link-button">View all</button>
+    </div>
+    <div class="activity__list">
+      @for (item of activityFeed; track item.title) {
+        <div class="activity__item">
+          <div class="activity__bullet"></div>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <span class="activity__time">{{ item.time }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+
+  <article class="panel status">
+    <div class="panel__header">
+      <h2>Operational Status</h2>
+      <button type="button" class="link-button">Manage</button>
+    </div>
+    <div class="status__cards">
+      @for (card of statusCards; track card.title) {
+        <div class="status-card">
+          <h3>{{ card.title }}</h3>
+          <span class="status-card__badge">{{ card.status }}</span>
+          <p>{{ card.description }}</p>
+        </div>
+      }
+    </div>
+  </article>
+</section>
+
